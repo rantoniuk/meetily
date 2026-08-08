@@ -1,0 +1,29 @@
+[tools]
+# Frontend (Tauri desktop app): Next.js 14 + React 18 via pnpm
+node = "22"
+pnpm = "11"
+
+# Rust core (frontend/src-tauri, llama-helper sidecar). Cargo.toml declares
+# rust-version = "1.77" as the floor; pinned higher here to the toolchain
+# this repo is actually built and tested against.
+rust = "1.97"
+
+# whisper.cpp / llama.cpp / onnxruntime are built from source via cmake
+cmake = "4.3"
+
+# Runs xtask-style build steps for the Tauri app
+cargo-make = "0.37"
+
+# Linux-only: required to compile whisper.cpp/llama.cpp with CUDA/Vulkan
+# (see CLAUDE.md's Linux platform notes). macOS builds against system
+# Metal/CoreML instead and don't need this.
+clang = { version = "latest", os = ["linux"] }
+
+[settings]
+# libomp (macOS/Linux) is a system OpenMP runtime, not a mise-manageable
+# CLI tool — install via `brew install libomp` (macOS) or your distro's
+# package manager (Linux) before building.
+#
+# FFmpeg is not listed here either: frontend/src-tauri/build.rs downloads
+# and caches a pinned FFmpeg binary automatically on first build.
+idiomatic_version_file_enable_tools = ["node"]
