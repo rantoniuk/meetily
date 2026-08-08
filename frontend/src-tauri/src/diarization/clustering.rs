@@ -13,10 +13,11 @@ pub const CLUSTER_SIMILARITY_THRESHOLD: f32 = 0.55;
 /// Slightly stricter than intra-meeting clustering to avoid false renames.
 pub const PROFILE_MATCH_THRESHOLD: f32 = 0.60;
 
-/// Conservative live default: Meetily's current local diarization path is
-/// tuned for one-on-one and small two-person meetings. Outlier embeddings
-/// should not mint unlimited anonymous speakers during live transcription.
-pub const DEFAULT_MAX_ANONYMOUS_SPEAKERS: usize = 2;
+/// Live default: caps anonymous speaker clusters so outlier embeddings
+/// don't mint unlimited "Speaker N" labels during live transcription.
+/// 10 comfortably covers typical meetings while still bounding runaway
+/// cluster creation from noisy embeddings.
+pub const DEFAULT_MAX_ANONYMOUS_SPEAKERS: usize = 10;
 
 pub struct SpeakerCluster {
     pub centroid: Vec<f32>,
